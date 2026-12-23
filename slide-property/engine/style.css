@@ -33,7 +33,7 @@
     -moz-box-sizing: content-box;
     box-sizing: content-box;
 }
-* html #wowslider-container1{ width:1024px }
+* html #wowslider-container1{ width:1280px }
 #wowslider-container1 .ws_images ul{
     position:relative;
     width: 10000%;
@@ -267,7 +267,7 @@
     bottom: 0;
     padding: 15px;
     background: rgba(255,255,255,0.3);
-    color: #ffffff;
+    color: var(--secondary-color);
     z-index: 100;
     -webkit-transition: 300ms background ease;
     transition: 300ms background ease;
@@ -302,7 +302,7 @@ _:-ms-input-placeholder, :root #wowslider-container1 a.ws_playpause > span:befor
 #wowslider-container1 a.ws_next,
 #wowslider-container1 a.ws_prev {
     position:absolute;
-    color: #ffffff;
+    color: var(--secondary-color);
     width: 100px;
     height: 100%;
     z-index: 100;

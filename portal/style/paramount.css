@@ -569,11 +569,7 @@ a {
   z-index: 999;
   bottom: 100px;
   right: 2%;
-  background: linear-gradient(
-    90deg,
-    var(--primary-color),
-    var(--secondary-color)
-  );
+  background: var(--primary-color);
   background-size: 100%;
   background-position: left;
   transition:

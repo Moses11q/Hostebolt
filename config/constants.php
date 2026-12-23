@@ -1,12 +1,12 @@
 <?php
 error_reporting(E_ALL ^ E_NOTICE ^ E_DEPRECATED ^ E_WARNING);
 $websiteAutoUrl = (isset($_SERVER['HTTPS']) ? "https" : "http") . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
-$appName = 'New Project';
+$appName = 'Hostel Bolt';
 
-//$websiteUrl='https://coopiva.com'; /// For Live Server Url //
-$websiteUrl = 'http://localhost/afootech/coopiva';
+//$websiteUrl='https://hostelbolt.com'; /// For Live Server Url //
+$websiteUrl = 'http://172.20.10.5/hostelbolt/';
 //$websitePath = $_SERVER['DOCUMENT_ROOT'];
-$websitePath = $_SERVER['DOCUMENT_ROOT'].'/afootech/coopiva'; //dirname(__FILE__);
+$websitePath = $_SERVER['DOCUMENT_ROOT'].'/hostelbolt'; //dirname(__FILE__);
 $codeVersion = date('Ymdhis');
 ?>
 
@@ -38,26 +38,26 @@ $userDeviceId = getBrowserId();
 ?>
 
 <script>
-    /// Constants ///
-    var websiteUrl = "<?php echo $websiteUrl; ?>";
-    var userOsBrowser = "<?php echo $userOsBrowser; ?>"; /// For User OS Browser //
-    var userIpAddress = "<?php echo $userIpAddress; ?>"; /// For User IP Address //
-    var userDeviceId = "<?php echo $userDeviceId; ?>"; /// For User Device Id //
+/// Constants ///
+var websiteUrl = "<?php echo $websiteUrl; ?>";
+var userOsBrowser = "<?php echo $userOsBrowser; ?>"; /// For User OS Browser //
+var userIpAddress = "<?php echo $userIpAddress; ?>"; /// For User IP Address //
+var userDeviceId = "<?php echo $userDeviceId; ?>"; /// For User Device Id //
 
-    ////// EndPoints///
-    var endPoint = "https://coopiva.com/api/dev"; /// For EndPoint Url //
-    var apiKey = "test"; /// For Api Key //
+////// EndPoints///
+var endPoint = "https://hostelbolt.com/api/dev"; /// For EndPoint Url //
+var apiKey = "test"; /// For Api Key //
 
-    /// Site Middleware Urls ///
-    var siteMiddlewareUrl = websiteUrl + '/config/code'; //// For site url
+/// Site Middleware Urls ///
+var siteMiddlewareUrl = websiteUrl + '/config/code'; //// For site url
 
-    /// Admin Middleware Urls ///
-    var adminMiddleWareUrl = websiteUrl + '/admin/config/code'; /// For Admin Login Middleware Url //
-    var adminUrl = websiteUrl + '/admin'; /// For Admin Url //
-    var userVerificationUrl = websiteUrl + '/admin/user-verification'; /// For User Verification Url //
-    var completeResetPasswordUrl = websiteUrl + '/admin/complete-reset-password'; /// For Complete Reset Password Url //
+/// Admin Middleware Urls ///
+var adminMiddleWareUrl = websiteUrl + '/admin/config/code'; /// For Admin Login Middleware Url //
+var adminUrl = websiteUrl + '/admin'; /// For Admin Url //
+var userVerificationUrl = websiteUrl + '/admin/user-verification'; /// For User Verification Url //
+var completeResetPasswordUrl = websiteUrl + '/admin/complete-reset-password'; /// For Complete Reset Password Url //
 
-    /// Portal Middleware Urls ///
-    var portalMiddleWareUrl = websiteUrl + '/portal/config/code'; /// For Portal Login Middleware Url //
-    var portalUrl = websiteUrl + '/portal'; /// For Portal Url //
+/// Portal Middleware Urls ///
+var portalMiddleWareUrl = websiteUrl + '/portal/config/code'; /// For Portal Login Middleware Url //
+var portalUrl = websiteUrl + '/portal'; /// For Portal Url //
 </script>

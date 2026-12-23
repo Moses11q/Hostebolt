@@ -433,3 +433,120 @@ function _clearAllSession() {
     localStorage.clear();
     sessionStorage.clear();
 }
+
+// FREQUENTLY ASKED QUESTIONS
+document.addEventListener('DOMContentLoaded', function () {
+
+    const faqQuestions = document.querySelectorAll('.faq-section .questions');
+
+    faqQuestions.forEach(question => {
+
+        const questionBtn = question.querySelector('.question-btn');
+
+        questionBtn.addEventListener('click', function () {
+
+            // Close all other questions
+            faqQuestions.forEach(item => {
+                if (item !== question) {
+                    item.classList.remove('active');
+                }
+            });
+
+            // Toggle the selected question
+            question.classList.toggle('active');
+
+        });
+
+    });
+
+});
+
+/* MOBILE SIDEBAR NAVIGATION */
+document.addEventListener('DOMContentLoaded', function () {
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navWrapper = document.getElementById('navWrapper');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    if (!menuToggle || !navWrapper || !sidebarOverlay) return;
+
+    function openSidebar() {
+        navWrapper.classList.add('active');
+        sidebarOverlay.classList.add('active');
+        document.body.classList.add('menu-open');
+
+        menuToggle.innerHTML = '<i class="bi bi-x-lg"></i>';
+        menuToggle.setAttribute('aria-expanded', 'true');
+        menuToggle.setAttribute('aria-label', 'Close navigation');
+    }
+
+    function closeSidebar() {
+        navWrapper.classList.remove('active');
+        sidebarOverlay.classList.remove('active');
+        document.body.classList.remove('menu-open');
+
+        menuToggle.innerHTML = '<i class="bi bi-list"></i>';
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+    }
+
+    menuToggle.addEventListener('click', function () {
+        if (navWrapper.classList.contains('active')) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+    });
+
+    sidebarOverlay.addEventListener('click', closeSidebar);
+
+    navWrapper.querySelectorAll('nav ul li a').forEach(link => {
+        link.addEventListener('click', closeSidebar);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            closeSidebar();
+        }
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 768) {
+            closeSidebar();
+        }
+    });
+
+});
+
+
+// FAQ ACCORDION FUNCTIONALITY
+document.addEventListener('DOMContentLoaded', function () {
+
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(function (item) {
+
+        const question = item.querySelector('.faq-question');
+
+        question.addEventListener('click', function () {
+
+            const isActive = item.classList.contains('active');
+
+            // Close all FAQ items
+            faqItems.forEach(function (faq) {
+                faq.classList.remove('active');
+                faq.querySelector('.faq-question')
+                    .setAttribute('aria-expanded', 'false');
+            });
+
+            // Open the clicked item if it was previously closed
+            if (!isActive) {
+                item.classList.add('active');
+                question.setAttribute('aria-expanded', 'true');
+            }
+
+        });
+
+    });
+
+});
